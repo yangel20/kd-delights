@@ -28,9 +28,11 @@ const nav = [
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
 
-// Analytics only load when their keys are set, so local dev needs no accounts.
+// GA4 loads only when PUBLIC_GA_ID is set, so local dev needs no accounts.
+// Enhanced measurement tracks outbound (Instagram) clicks and form interactions,
+// so there are no custom events. Cloudflare Web Analytics is enabled from the
+// Cloudflare dashboard, which injects its own beacon.
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
-const CF_BEACON = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 
 <!doctype html>
@@ -69,16 +71,6 @@ const CF_BEACON = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
             gtag("config", GA_ID);
           </script>
         </>
-      )
-    }
-    {
-      CF_BEACON && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: CF_BEACON })}
-        />
       )
     }
   </head>

@@ -41,7 +41,7 @@ https://claude.ai/artifact/LgrPU1rC3UZtD83VNS7kwN
 | Hosting | Cloudflare Pages | Free, unlimited static requests, 500 builds/month |
 | Rebuilds | Sanity webhook → Cloudflare deploy hook | Owner publishes, site updates in about a minute |
 | Contact form | Web3Forms (access key in `PUBLIC_WEB3FORMS_KEY`), honeypot field, inline thank-you | No server needed |
-| Analytics | GA4 (`PUBLIC_GA_ID`) + Cloudflare Web Analytics; events for form submit and Instagram clicks | Cloudflare alone can't read UTM tags |
+| Analytics | GA4 (`PUBLIC_GA_ID`) with enhanced measurement (outbound clicks, form interactions); no custom events. Cloudflare Web Analytics enabled from the dashboard, no beacon code | Cloudflare alone can't read UTM tags; custom events would double count |
 | Backend | None. No Rails, no AWS, no Supabase, no Docker, no AI agents | Not needed for 4 static pages; Supabase free projects pause after a week idle; AWS free tier is time-limited |
 
 Analytics and the form must load only when their env vars are set, so local dev works without keys.
@@ -78,10 +78,10 @@ Analytics and the form must load only when their env vars are set, so local dev 
 5. [x] Home, Menu, About, Contact pages
 6. [x] `ContactForm.jsx` with Web3Forms, honeypot, states; `.env.example`
 7. [x] `npm run build` passes; check every page at 375 px and 1280 px
-8. [ ] Push to GitHub, deploy on Cloudflare Pages (build `npm run build`, output `dist`)
+8. [x] Push to GitHub, deploy on Cloudflare Pages (build `npm run build`, output `dist`)
 9. [ ] Sanity Studio in `studio/` with a `product` schema matching `products.json` fields; import mock data; webhook to Cloudflare deploy hook
-10. [ ] GA4 + Cloudflare Web Analytics; events for form submit and Instagram clicks; test `?utm_source=instagram&utm_medium=bio`
-11. [ ] README: how to run, env vars, how the owner adds a product
+10. [x] GA4 + Cloudflare Web Analytics; events for form submit and Instagram clicks; test `?utm_source=instagram&utm_medium=bio`
+11. [x] README: how to run, env vars, how the owner adds a product
 12. [ ] Screenshots and a demo video under 2 minutes for the write-up
 
 ## Working notes

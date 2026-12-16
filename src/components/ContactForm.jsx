@@ -7,13 +7,6 @@ const field =
 const label = "block font-bold";
 const optional = <span className="font-normal"> (optional)</span>;
 
-/** Fire a GA4 event if analytics is loaded (build step 10 adds more). */
-function track(name, params) {
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", name, params);
-  }
-}
-
 /**
  * Order / contact form. Sends to Web3Forms, which emails the owner.
  * Props:
@@ -62,7 +55,6 @@ export default function ContactForm({ products = [], instagram }) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) throw new Error(json.message || `Request failed (${res.status})`);
-      track("generate_lead", { form: "contact", item: data.get("item") });
       form.reset();
       setStatus("success");
     } catch (err) {
