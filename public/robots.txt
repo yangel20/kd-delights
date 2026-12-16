@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kd-delights.pages.dev/sitemap-index.xml
