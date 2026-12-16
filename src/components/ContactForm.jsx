@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 
 const WEB3FORMS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+const GA_ID = import.meta.env.PUBLIC_GA_ID;
+
+/**
+ * GA4 enhanced measurement sees form_start but not our JavaScript (fetch)
+ * submits, so a sent order is recorded with one custom generate_lead event.
+ * Sent only when GA is configured and loaded.
+ */
+function trackLead(params) {
+  if (GA_ID && typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", params);
+  }
+}
 
 const field =
   "mt-1 block w-full rounded-2xl border-2 border-rose bg-cream px-4 py-3 text-berry placeholder:text-berry/75 focus:border-hotpink focus:outline-none focus:ring-4 focus:ring-hotpink/40";
@@ -55,6 +67,8 @@ export default function ContactForm({ products = [], instagram }) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) throw new Error(json.message || `Request failed (${res.status})`);
+      // Only after Web3Forms confirms the message was sent.
+      trackLead({ form: "contact", item: data.get("item") });
       form.reset();
       setStatus("success");
     } catch (err) {

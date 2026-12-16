@@ -41,7 +41,7 @@ https://claude.ai/artifact/LgrPU1rC3UZtD83VNS7kwN
 | Hosting | Cloudflare Pages | Free, unlimited static requests, 500 builds/month |
 | Rebuilds | Sanity webhook → Cloudflare deploy hook | Owner publishes, site updates in about a minute |
 | Contact form | Web3Forms (access key in `PUBLIC_WEB3FORMS_KEY`), honeypot field, inline thank-you | No server needed |
-| Analytics | GA4 (`PUBLIC_GA_ID`) with enhanced measurement (outbound clicks, form interactions); no custom events. Cloudflare Web Analytics enabled from the dashboard, no beacon code | Cloudflare alone can't read UTM tags; custom events would double count |
+| Analytics | GA4 (`PUBLIC_GA_ID`) with enhanced measurement for clicks and scrolls, plus one custom `generate_lead` event (sent only after Web3Forms confirms success) because GA4 doesn't see our form submits. Cloudflare Web Analytics enabled from the dashboard, no beacon code | Cloudflare alone can't read UTM tags; enhanced measurement records form_start but not our JavaScript form_submit |
 | Backend | None. No Rails, no AWS, no Supabase, no Docker, no AI agents | Not needed for 4 static pages; Supabase free projects pause after a week idle; AWS free tier is time-limited |
 
 Analytics and the form must load only when their env vars are set, so local dev works without keys.

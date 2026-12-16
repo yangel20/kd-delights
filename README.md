@@ -76,7 +76,10 @@ After you add or change an environment variable in Cloudflare, redeploy
 
 Analytics:
 - **GA4**: enhanced measurement tracks page views, outbound clicks (Instagram links)
-  and form interactions, so the site sends no custom events. Use this link in the
+  and scrolls. GA4 doesn't see the contact form's submits (it records `form_start`
+  but not `form_submit`), so the form sends one custom `generate_lead` event after
+  Web3Forms confirms a message was sent. Mark `generate_lead` as a key event in GA4
+  to count orders. Use this link in the
   Instagram bio so visits show up as Instagram traffic:
   `https://kd-delights.pages.dev/?utm_source=instagram&utm_medium=bio`
 - **Cloudflare Web Analytics**: turned on in the Cloudflare dashboard. No code needed.

@@ -29,8 +29,9 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
 
 // GA4 loads only when PUBLIC_GA_ID is set, so local dev needs no accounts.
-// Enhanced measurement tracks outbound (Instagram) clicks and form interactions,
-// so there are no custom events. Cloudflare Web Analytics is enabled from the
+// Enhanced measurement tracks clicks (incl. Instagram links) and scrolls; the
+// contact form adds one generate_lead event (see ContactForm.jsx) because GA4
+// doesn't see its JavaScript submits. Cloudflare Web Analytics is enabled from the
 // Cloudflare dashboard, which injects its own beacon.
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
 ---
