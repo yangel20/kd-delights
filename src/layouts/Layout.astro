@@ -7,10 +7,12 @@ interface Props {
   description: string;
   /** PNG/JPG under public/ for link previews (Instagram, iMessage and others ignore SVG). 1200x630. */
   image?: string;
+  /** Keep this page out of search results (used by the 404 page). */
+  noindex?: boolean;
 }
 
 const business = await getBusiness();
-const { title, description, image = "/images/mock/og.png" } = Astro.props;
+const { title, description, image = "/images/mock/og.png", noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${business.name}` : `${business.name} | ${business.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -38,7 +40,7 @@ const CF_BEACON = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={business.logo} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#FDE8EF" />
