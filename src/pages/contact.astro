@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.jsx";
+import { getBusiness, getProducts } from "../lib/products";
+
+const business = await getBusiness();
+const productNames = (await getProducts()).map((p) => p.name);
+---
+
+<Layout
+  title="Contact and order"
+  description="Order homemade cookies and candied fruit from KD Delights in NYC. Send a message or DM us on Instagram. We accept Cash and Zelle."
+>
+  <section class="container-page grid gap-10 py-10 md:grid-cols-5 md:py-16">
+    <div class="md:col-span-2">
+      <h1 class="text-4xl">Contact and order</h1>
+      <p class="mt-3 text-lg">
+        Tell us what you'd like and when you need it. We'll reply to confirm your order and the total.
+      </p>
+
+      <div class="mt-6 space-y-4">
+        <div class="rounded-3xl border border-rose bg-cream p-5">
+          <h2 class="text-xl">Prefer Instagram?</h2>
+          <p class="mt-1">Most orders happen in our DMs.</p>
+          <a
+            href={business.instagram}
+            data-ig-link="contact"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary mt-4"
+          >
+            DM @kd.delights_
+          </a>
+        </div>
+        <div class="rounded-3xl border border-rose bg-cream p-5">
+          <h2 class="text-xl">Payment</h2>
+          <p class="mt-1">We accept <strong>{business.payment.join(" and ")}</strong>.</p>
+        </div>
+        <div class="rounded-3xl border border-rose bg-cream p-5">
+          <h2 class="text-xl">Location</h2>
+          <p class="mt-1">Based in {business.location}. We'll work out the details with you when we confirm your order.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-3">
+      <h2 class="sr-only">Order form</h2>
+      <ContactForm client:load products={productNames} instagram={business.instagram} />
+    </div>
+  </section>
+</Layout>

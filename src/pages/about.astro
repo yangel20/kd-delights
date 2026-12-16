@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getBusiness } from "../lib/products";
+
+const business = await getBusiness();
+
+const values = [
+  { title: "Homemade", text: "Every treat is made by hand, at home." },
+  { title: "Made to order", text: "You message us, then we make your treats for your order." },
+  { title: "Made with love", text: "It's in our bio for a reason, and it goes into every order." },
+];
+---
+
+<Layout
+  title="About"
+  description="The story behind KD Delights, a small homemade dessert shop in New York City."
+>
+  <section class="container-page grid items-center gap-8 py-10 md:grid-cols-2 md:py-16">
+    <div>
+      <h1 class="text-4xl">Our story</h1>
+      <!-- PLACEHOLDER: replace with the owner's real story. -->
+      <p class="mt-3 inline-block rounded-full border border-dashed border-berry bg-cream px-3 py-1 text-sm font-semibold">
+        Placeholder story, to be replaced by the owner
+      </p>
+      <div class="mt-4 space-y-4 text-lg">
+        <p>
+          KD Delights started in my kitchen in {business.location}. I loved baking for friends and family, and
+          they kept asking for more, so I started taking orders on Instagram.
+        </p>
+        <p>
+          Today I make big, gooey cookies and candied fruit in fun flavors, all by hand and all to order. Whether it's
+          a treat for yourself or desserts for a school event, I want every bite to feel special.
+        </p>
+        <p>Thank you for supporting a small, homemade business. It means the world to me.</p>
+      </div>
+    </div>
+    <img
+      src={business.aboutImage}
+      alt="Illustration of a pink bakery box with a heart, filled with cookies"
+      width="600"
+      height="600"
+      class="mx-auto w-full max-w-md rounded-[2rem] shadow-md"
+    />
+  </section>
+
+  <section class="bg-petal py-12" aria-labelledby="values-heading">
+    <div class="container-page">
+      <h2 id="values-heading" class="text-3xl">What we care about</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {
+          values.map((v) => (
+            <li class="rounded-3xl border border-rose bg-cream p-6">
+              <h3 class="text-xl">{v.title}</h3>
+              <p class="mt-1">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/menu/" class="btn-primary">See the menu</a>
+        <a href="/contact/" class="btn-secondary">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Layout>

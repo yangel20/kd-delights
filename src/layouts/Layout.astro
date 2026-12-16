@@ -1,0 +1,209 @@
+---
+import "../styles/global.css";
+import { getBusiness } from "../lib/products";
+
+interface Props {
+  title?: string;
+  description: string;
+  /** PNG/JPG under public/ for link previews (Instagram, iMessage and others ignore SVG). 1200x630. */
+  image?: string;
+}
+
+const business = await getBusiness();
+const { title, description, image = "/images/mock/og.png" } = Astro.props;
+
+const fullTitle = title ? `${title} | ${business.name}` : `${business.name} | ${business.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const year = new Date().getFullYear();
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/menu/", label: "Menu" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
+
+// Analytics only load when their keys are set, so local dev needs no accounts.
+const GA_ID = import.meta.env.PUBLIC_GA_ID;
+const CF_BEACON = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={business.logo} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FDE8EF" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      GA_ID && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+          <script is:inline define:vars={{ GA_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag("js", new Date());
+            gtag("config", GA_ID);
+          </script>
+        </>
+      )
+    }
+    {
+      CF_BEACON && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CF_BEACON })}
+        />
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-berry focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-rose bg-blush/95 backdrop-blur">
+      <div class="container-page flex items-center justify-between py-3">
+        <a href="/" class="flex items-center gap-3" aria-label={`${business.name} home`}>
+          <img src={business.logo} alt="" width="48" height="48" class="h-12 w-12 rounded-full" />
+          <span class="font-display text-xl font-semibold">{business.name}</span>
+        </a>
+
+        <nav aria-label="Main" class="hidden md:block">
+          <ul class="flex items-center gap-1">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    class="rounded-full px-4 py-2 font-semibold hover:bg-petal aria-[current=page]:bg-rose"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="ml-2">
+              <a href="/contact/" class="btn-primary !py-2">Order now</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Mobile menu: <details> works without JavaScript. -->
+        <details class="group relative md:hidden">
+          <summary
+            class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-berry [&::-webkit-details-marker]:hidden"
+            aria-label="Open menu"
+          >
+            <svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </summary>
+          <nav aria-label="Mobile" class="absolute right-0 mt-2 w-56 rounded-2xl border border-rose bg-cream p-2 shadow-lg">
+            <ul>
+              {
+                nav.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isCurrent(item.href) ? "page" : undefined}
+                      class="block rounded-xl px-4 py-3 font-semibold hover:bg-petal aria-[current=page]:bg-rose"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+              <li class="mt-1 border-t border-rose pt-2">
+                <a href="/contact/" class="btn-primary w-full">Order now</a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+        <script>
+          // Small enhancements for the <details> mobile menu: accurate label,
+          // close on Escape or on a tap outside.
+          const menu = document.querySelector<HTMLDetailsElement>("header details");
+          const toggle = menu?.querySelector("summary");
+          if (menu && toggle) {
+            const sync = () => toggle.setAttribute("aria-label", menu.open ? "Close menu" : "Open menu");
+            menu.addEventListener("toggle", sync);
+            document.addEventListener("keydown", (e) => {
+              if (e.key === "Escape" && menu.open) {
+                menu.open = false;
+                toggle.focus();
+              }
+            });
+            document.addEventListener("click", (e) => {
+              if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+            });
+          }
+        </script>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-berry text-white">
+      <div class="container-page grid gap-6 py-10 sm:grid-cols-3">
+        <div>
+          <p class="font-display text-2xl font-semibold">{business.name}</p>
+          <p class="mt-1">{business.tagline}</p>
+          <p class="mt-1">{business.location}</p>
+        </div>
+        <div>
+          <p class="font-bold">Order</p>
+          <p class="mt-1">{business.howToOrder}.</p>
+          <p class="mt-1">We accept {business.payment.join(" and ")}.</p>
+        </div>
+        <div>
+          <p class="font-bold">Follow us</p>
+          <a
+            href={business.instagram}
+            data-ig-link="footer"
+            class="mt-1 inline-block font-semibold underline underline-offset-4 hover:text-rose"
+            target="_blank"
+            rel="noopener"
+          >
+            Instagram @kd.delights_
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-white/20">
+        <p class="container-page py-4 text-sm">&copy; {year} {business.name}. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

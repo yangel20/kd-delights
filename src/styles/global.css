@@ -1,0 +1,59 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #fde8ef;
+  --color-petal: #fbd6e5;
+  --color-rose: #f7b6c8;
+  --color-hotpink: #e75480;
+  --color-berry: #9e2a5b;
+  --color-cream: #fff7f9;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-blush font-sans text-berry antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-tight;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-hotpink;
+  }
+}
+
+/* White on hotpink is ~3.5:1: AA only for "large" text (>= 18.66px bold),
+   so buttons use bold 19px. Hover darkens to berry (~8:1). */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[1.1875rem] leading-tight font-bold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-hotpink text-white hover:bg-berry;
+}
+@utility btn-secondary {
+  @apply btn border-2 border-berry bg-cream text-berry hover:bg-petal;
+}
+/* Hotpink text on blush is ~3:1, too low for body text, so inline links are
+   berry with a hotpink underline. */
+@utility link {
+  @apply font-semibold text-berry underline decoration-hotpink decoration-2 underline-offset-4 hover:text-hotpink;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}

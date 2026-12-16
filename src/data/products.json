@@ -1,0 +1,169 @@
+{
+  "_note": "Mock product data for KD Delights, from the Instagram story highlights (Cookies, Candied Fruit) on 2026-12-15. Names, flavors and the $2 topping charge are real. Prices are placeholders (priceIsPlaceholder: true) and images are illustrations in public/images/mock/. Replace both when the owner confirms.",
+  "business": {
+    "name": "KD Delights",
+    "tagline": "Homemade desserts, made with love",
+    "location": "New York City",
+    "instagram": "https://www.instagram.com/kd.delights_",
+    "howToOrder": "DM us on Instagram or use the contact form",
+    "payment": [
+      "Cash",
+      "Zelle"
+    ],
+    "logo": "/images/mock/logo.svg",
+    "heroImage": "/images/mock/hero.svg",
+    "aboutImage": "/images/mock/about.svg"
+  },
+  "categories": [
+    {
+      "id": "cookies",
+      "name": "Cookies",
+      "order": 1
+    },
+    {
+      "id": "candied-fruit",
+      "name": "Candied Fruit",
+      "order": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "smores-cookie",
+      "name": "S'mores Cookie",
+      "category": "cookies",
+      "description": "Chocolate chip cookie topped with toasted marshmallow and a square of milk chocolate.",
+      "price": 4.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/smores-cookie.svg",
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "cookie-monster",
+      "name": "Cookie Monster",
+      "category": "cookies",
+      "description": "Bright blue cookie with a white chocolate drizzle, topped with a mini cookie.",
+      "price": 4.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/cookie-monster.svg",
+      "featured": true,
+      "order": 2
+    },
+    {
+      "id": "oreo-red-velvet",
+      "name": "Oreo Red Velvet",
+      "category": "cookies",
+      "description": "Red velvet cookie with a white chocolate drizzle and crushed Oreo pieces.",
+      "price": 4.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/oreo-red-velvet.svg",
+      "featured": false,
+      "order": 3
+    },
+    {
+      "id": "strawberry-crunch",
+      "name": "Strawberry Crunch",
+      "category": "cookies",
+      "description": "Pink strawberry cookie covered in strawberry crunch crumble with a white drizzle.",
+      "price": 4.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/strawberry-crunch.svg",
+      "featured": true,
+      "order": 4
+    },
+    {
+      "id": "mm-cookie",
+      "name": "M&M Cookie",
+      "category": "cookies",
+      "description": "Classic chewy cookie loaded with colorful M&Ms.",
+      "price": 3.5,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/mm-cookie.svg",
+      "featured": false,
+      "order": 5
+    },
+    {
+      "id": "chocolate-cake-cookie",
+      "name": "Chocolate Cake",
+      "category": "cookies",
+      "description": "Soft chocolate cake cookie with chocolate frosting and rainbow sprinkles.",
+      "price": 4.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/chocolate-cake-cookie.svg",
+      "featured": false,
+      "order": 6
+    },
+    {
+      "id": "cookies-and-cream",
+      "name": "Cookies & Cream",
+      "category": "cookies",
+      "description": "Big cookie with Oreo chunks, white chocolate drizzle and a cookies-and-cream chocolate piece on top.",
+      "price": 4.5,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/cookies-and-cream.svg",
+      "featured": true,
+      "order": 7
+    },
+    {
+      "id": "triple-chocolate",
+      "name": "Triple Chocolate",
+      "category": "cookies",
+      "description": "Dark chocolate cookie packed with semi-sweet and white chocolate chips.",
+      "price": 4.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/triple-chocolate.svg",
+      "featured": false,
+      "order": 8
+    },
+    {
+      "id": "candied-fruit",
+      "name": "Candied Fruit",
+      "category": "candied-fruit",
+      "description": "Fresh fruit like strawberries in a crunchy candy shell. Pick two flavors per order.",
+      "price": 10.0,
+      "priceIsPlaceholder": true,
+      "image": "/images/mock/candied-fruit.svg",
+      "featured": true,
+      "order": 1,
+      "options": {
+        "flavorsToChoose": 2,
+        "flavors": [
+          "Watermelon",
+          "Strawberry Kiwi",
+          "Green Apple",
+          "Tropical Punch",
+          "Pineapple",
+          "Peach",
+          "Cherry",
+          "Pomegranate",
+          "Lemonade"
+        ],
+        "toppings": {
+          "extraCost": 2.0,
+          "extraCostIsConfirmed": true,
+          "choices": [
+            "Pop Rocks",
+            "Jolly Ranchers",
+            "Nerds",
+            "Lollipop",
+            "Gummies"
+          ]
+        }
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-cookies",
+      "source": "Instagram story (Reviews highlight)",
+      "summary": "A customer posted her Cookies & Cream cookie and told followers to buy from KD Delights.",
+      "permissionToQuote": false
+    },
+    {
+      "id": "review-event",
+      "source": "Instagram story (Reviews highlight)",
+      "summary": "A school group thanked KD Delights for supplying desserts for their event.",
+      "permissionToQuote": false
+    }
+  ]
+}

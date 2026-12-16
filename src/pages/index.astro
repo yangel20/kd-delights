@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { getBusiness, getFeatured, getReviews } from "../lib/products";
+
+const business = await getBusiness();
+const featured = await getFeatured();
+const reviews = await getReviews();
+
+const steps = [
+  { title: "Pick your treats", text: "Browse the menu and choose your cookies or candied fruit flavors." },
+  { title: "Send us a message", text: "DM us on Instagram or fill out the order form with your date." },
+  { title: "Pay cash or Zelle", text: `We confirm your order and you pay with ${business.payment.join(" or ")}.` },
+];
+---
+
+<Layout description="Homemade cookies and candied fruit in New York City, made to order with love. DM KD Delights on Instagram or order online.">
+  <!-- Hero -->
+  <section class="overflow-hidden">
+    <div class="container-page grid items-center gap-8 py-10 md:grid-cols-2 md:py-16">
+      <div class="text-center md:text-left">
+        <img src={business.logo} alt="" width="96" height="96" class="mx-auto h-24 w-24 rounded-full md:mx-0" />
+        <h1 class="mt-4 text-4xl leading-tight sm:text-5xl">{business.tagline}</h1>
+        <p class="mt-3 text-lg">Cookies and candied fruit, baked and dipped to order in {business.location}.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+          <a href="/menu/" class="btn-primary">See the menu</a>
+          <a href="/contact/" class="btn-secondary">Order now</a>
+        </div>
+      </div>
+      <img
+        src={business.heroImage}
+        alt="Illustration of three decorated cookies on a pink polka-dot background"
+        width="1200"
+        height="800"
+        class="mx-auto w-full max-w-md rounded-[2rem] shadow-md"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="bg-petal py-12" aria-labelledby="featured-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="featured-heading" class="text-3xl">Featured treats</h2>
+        <a href="/menu/" class="link">See the full menu</a>
+      </div>
+      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((p) => <li><ProductCard product={p} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How to order -->
+  <section class="py-12" aria-labelledby="how-heading">
+    <div class="container-page">
+      <h2 id="how-heading" class="text-3xl">How to order</h2>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-3">
+        {
+          steps.map((s, i) => (
+            <li class="rounded-3xl border border-rose bg-cream p-6">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-berry font-display text-xl font-semibold text-white" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="mt-3 text-xl">{s.title}</h3>
+              <p class="mt-1">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reviews: paraphrased, no names, no direct quotes (no permission yet) -->
+  <section class="bg-petal py-12" aria-labelledby="reviews-heading">
+    <div class="container-page">
+      <h2 id="reviews-heading" class="text-3xl">What customers say</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          reviews.map((r) => (
+            <li class="rounded-3xl border border-rose bg-cream p-6">
+              <p class="text-hotpink" aria-hidden="true">&#9829; &#9829; &#9829;</p>
+              <p class="mt-2 text-lg">{r.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 text-sm">Shared on our Instagram story. See more in the Reviews highlight.</p>
+    </div>
+  </section>
+
+  <!-- Instagram CTA -->
+  <section class="py-14">
+    <div class="container-page">
+      <div class="rounded-[2rem] bg-berry px-6 py-10 text-center text-white">
+        <h2 class="text-3xl">Follow along on Instagram</h2>
+        <p class="mx-auto mt-2 max-w-xl">New flavors, reviews and order updates. DM us to order.</p>
+        <a
+          href={business.instagram}
+          data-ig-link="home-cta"
+          target="_blank"
+          rel="noopener"
+          class="btn mt-6 bg-white text-berry hover:bg-petal"
+        >
+          @kd.delights_ on Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { getBusiness, getMenu } from "../lib/products";
+
+const business = await getBusiness();
+const menu = await getMenu();
+---
+
+<Layout
+  title="Menu"
+  description="The KD Delights menu: homemade cookies (S'mores, Cookie Monster, Oreo Red Velvet and more) and candied fruit in 9 flavors. Made to order in NYC."
+>
+  <section class="container-page py-10">
+    <h1 class="text-4xl">Menu</h1>
+    <p class="mt-2 max-w-2xl text-lg">Everything is made to order. Message us with what you'd like and the date you need it.</p>
+    <p class="mt-3 inline-block rounded-2xl border border-dashed border-berry bg-cream px-4 py-2 text-sm">
+      Prices marked <strong>sample price</strong> are examples while we finalize the menu. DM us for current prices.
+    </p>
+
+    <nav aria-label="Menu sections" class="mt-6 flex flex-wrap gap-2">
+      {menu.map((c) => <a href={`#${c.id}`} class="rounded-full border-2 border-berry px-4 py-2 font-semibold hover:bg-petal">{c.name}</a>)}
+    </nav>
+  </section>
+
+  {
+    menu.map((c, i) => (
+      <section id={c.id} class:list={["scroll-mt-20 py-10", i % 2 === 0 ? "bg-petal" : ""]} aria-labelledby={`${c.id}-heading`}>
+        <div class="container-page">
+          <h2 id={`${c.id}-heading`} class="text-3xl">{c.name}</h2>
+          <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {c.products.map((p) => <li><ProductCard product={p} /></li>)}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="container-page py-12 text-center">
+    <h2 class="text-3xl">Ready to order?</h2>
+    <p class="mt-2">We accept {business.payment.join(" and ")}.</p>
+    <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/contact/" class="btn-primary">Order with the form</a>
+      <a href={business.instagram} data-ig-link="menu" target="_blank" rel="noopener" class="btn-secondary">DM us on Instagram</a>
+    </div>
+  </section>
+</Layout>
