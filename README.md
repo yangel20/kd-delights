@@ -16,7 +16,7 @@ Live site: <https://kd-delights.pages.dev>
 |---|---|
 | Site | [Astro](https://astro.build) (static pages), React for the contact form |
 | Styling | Tailwind CSS v4 |
-| Content | `src/data/products.json` (Sanity CMS planned) |
+| Content | [Sanity](https://www.sanity.io) (free plan) for the menu; `src/data/products.json` as the fallback and for business details |
 | Contact form | [Web3Forms](https://web3forms.com) (no server needed) |
 | Hosting | Cloudflare Pages (free) |
 | Analytics | Google Analytics 4 and Cloudflare Web Analytics |
@@ -52,6 +52,8 @@ Copy `.env.example` to `.env` and fill in what you have. All are optional.
 |---|---|---|
 | `PUBLIC_WEB3FORMS_KEY` | Access key from web3forms.com. Form messages are emailed to the address the key was created with. | The form asks people to DM on Instagram instead |
 | `PUBLIC_GA_ID` | Google Analytics 4 measurement ID (`G-XXXXXXXXXX`) | No GA script loads |
+| `PUBLIC_SANITY_PROJECT_ID` | `hzhn3tvp`. The menu (categories and products) is read from Sanity at build time. | The menu comes from `src/data/products.json` |
+| `PUBLIC_SANITY_DATASET` | Sanity dataset | `production` |
 | `PUBLIC_SITE_URL` | The public address, used for share previews and the sitemap. Set it if you add a custom domain. | `https://kd-delights.pages.dev` |
 
 These values are built into the pages, so they're public. Never put a secret
@@ -69,7 +71,7 @@ Cloudflare Pages project settings (Workers & Pages → kd-delights → Settings)
 | Framework preset | Astro |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Environment variables | `NODE_VERSION` = `22`, plus `PUBLIC_WEB3FORMS_KEY` and `PUBLIC_GA_ID` |
+| Environment variables | `NODE_VERSION` = `22`, plus `PUBLIC_WEB3FORMS_KEY`, `PUBLIC_GA_ID` and `PUBLIC_SANITY_PROJECT_ID` |
 
 After you add or change an environment variable in Cloudflare, redeploy
 (Deployments → latest → **Retry deployment**). The values are read at build time.
@@ -84,10 +86,46 @@ Analytics:
   `https://kd-delights.pages.dev/?utm_source=instagram&utm_medium=bio`
 - **Cloudflare Web Analytics**: turned on in the Cloudflare dashboard. No code needed.
 
+## Edit the menu (owner, no code)
+
+The menu lives in Sanity. Open the Studio at **<https://kd-delights.sanity.studio>**
+and log in with the account you were invited with.
+
+- **Change a product**: *Menu by category* → pick the category → pick the product.
+  Edit the fields and press **Publish**.
+- **Add a product**: open the category and press **+** (top of the list). Fill in
+  the name, click **Generate** next to ID, upload a photo, write a description
+  and set the price. Press **Publish**.
+- **Price not confirmed yet?** Leave **Sample price** on; the site shows a
+  "sample price" tag. Turn it off when the price is real. Leave the price
+  empty to show "DM for price".
+- **Show on the home page**: turn on *Show on the home page*.
+- **Order**: *Order in its category*, 1 is first.
+- **Remove a product**: open it, then the **⋯** menu → **Delete**.
+
+After **Publish**, the website rebuilds automatically and shows the change in
+about a minute or two.
+
+### Studio for developers (`studio/`)
+
+```bash
+cd studio
+npm install
+npm run dev        # local Studio at http://localhost:3333
+npm run deploy     # publish to kd-delights.sanity.studio
+```
+
+The schemas are in `studio/schemaTypes/` and match `products.json`.
+`npm run import-mock` was used once to copy the 9 mock products and pictures into
+Sanity. **Don't run it again** after the owner starts editing: it overwrites those
+9 products with the mock versions. Invite the owner in sanity.io/manage →
+KD Delights → Members.
+
 ## Replace the mock products and images
 
-When the owner sends real prices, photos or text, only the content files change.
-The pages pick everything up automatically.
+With `PUBLIC_SANITY_PROJECT_ID` set (the live site), do this in the Studio
+(see above). The rest of this section is for the JSON fallback, and for the
+business details, reviews and home and about pictures, which stay in the repo.
 
 ### Products and prices: `src/data/products.json`
 
@@ -155,8 +193,9 @@ git push          # Cloudflare rebuilds the live site
 
 ```
 public/            images, robots.txt, icons (served as-is)
-src/data/          products.json, all site content
-src/lib/           products.ts, reads the content (JSON now, Sanity later)
+src/data/          products.json: business details, reviews, fallback menu
+src/lib/           products.ts: reads the menu from Sanity or products.json
+studio/            Sanity Studio (schemas, import script); deployed separately
 src/layouts/       Layout.astro: header, menu, footer, SEO tags, GA4
 src/components/    ProductCard.astro, ContactForm.jsx
 src/pages/         index, menu, about, contact, 404

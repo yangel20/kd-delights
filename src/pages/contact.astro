@@ -1,10 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.jsx";
-import { getBusiness, getProducts } from "../lib/products";
+import { getBusiness, getMenu } from "../lib/products";
 
 const business = await getBusiness();
-const productNames = (await getProducts()).map((p) => p.name);
+// Same order as the menu: categories in order, then products within each.
+const productNames = (await getMenu()).flatMap((c) => c.products.map((p) => p.name));
 ---
 
 <Layout

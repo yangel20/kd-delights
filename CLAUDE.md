@@ -80,6 +80,7 @@ Analytics and the form must load only when their env vars are set, so local dev 
 7. [x] `npm run build` passes; check every page at 375 px and 1280 px
 8. [x] Push to GitHub, deploy on Cloudflare Pages (build `npm run build`, output `dist`)
 9. [ ] Sanity Studio in `studio/` with a `product` schema matching `products.json` fields; import mock data; webhook to Cloudflare deploy hook
+   - Done 2026-12-15: Studio at https://kd-delights.sanity.studio (project `hzhn3tvp`, dataset `production`, public), mock data imported, `products.ts` reads Sanity when `PUBLIC_SANITY_PROJECT_ID` is set. Left: `PUBLIC_SANITY_PROJECT_ID` in Cloudflare, Cloudflare deploy hook, Sanity webhook, invite owner.
 10. [x] GA4 + Cloudflare Web Analytics; events for form submit and Instagram clicks; test `?utm_source=instagram&utm_medium=bio`
 11. [x] README: how to run, env vars, how the owner adds a product
 12. [ ] Screenshots and a demo video under 2 minutes for the write-up

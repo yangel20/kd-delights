@@ -16,7 +16,7 @@ const opts = product.options;
 <article class="flex h-full flex-col overflow-hidden rounded-3xl border border-rose bg-cream shadow-sm">
   <img
     src={product.image}
-    alt={`Illustration of ${product.name}`}
+    alt={product.imageAlt ?? `Illustration of ${product.name}`}
     width="600"
     height="600"
     loading="lazy"
